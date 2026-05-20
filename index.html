@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>나를 알아가는 자기분석 보고서</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', '맑은 고딕', sans-serif;
+    background: #f0ede8;
+    min-height: 100vh;
+    padding: 20px 14px 100px;
+    color: #2d2926;
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .page-wrap {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: #2d2926;
+    color: #f0ede8;
+    border-radius: 18px 18px 0 0;
+    padding: 28px 26px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    right: -20px; top: -20px;
+    width: 140px; height: 140px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+    pointer-events: none;
+  }
+  .header-label {
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    color: #a89f96;
+    margin-bottom: 8px;
+  }
+  .header-title {
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.35;
+    margin-bottom: 22px;
+    color: #f0ede8;
+  }
+  .header-title em { color: #d4a853; font-style: normal; }
+
+  .info-row {
+    display: flex;
+    gap: 10px;
+  }
+  .info-field {
+    flex: 1;
+    background: rgba(255,255,255,0.07);
+    border-radius: 10px;
+    padding: 10px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .info-field label {
+    font-size: 11px;
+    color: #a89f96;
+    letter-spacing: 0.5px;
+  }
+  /* 16px prevents iOS auto-zoom */
+  .info-field input {
+    background: transparent;
+    border: none;
+    border-bottom: 1.5px solid rgba(255,255,255,0.25);
+    color: #f0ede8;
+    font-family: inherit;
+    font-size: 16px;
+    width: 100%;
+    outline: none;
+    padding: 4px 2px;
+    min-height: 36px;
+  }
+  .info-field input::placeholder { color: rgba(255,255,255,0.25); }
+
+  /* ── SECTION ── */
+  .section {
+    background: #fff;
+    padding: 26px 22px;
+    border-top: 1px solid #e8e4df;
+  }
+  .section:last-of-type { border-radius: 0 0 18px 18px; }
+
+  .q-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+  .q-num {
+    background: #2d2926;
+    color: #f0ede8;
+    font-size: 13px;
+    font-weight: 700;
+    border-radius: 8px;
+    padding: 7px 13px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .q-title {
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.35;
+    color: #2d2926;
+  }
+  .q-desc {
+    font-size: 13.5px;
+    color: #8a8178;
+    margin-top: 5px;
+    line-height: 1.6;
+  }
+
+  /* ── TABLE ── */
+  .q1-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 18px;
+  }
+  .q1-table th {
+    background: #f5f2ee;
+    padding: 11px 13px;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 700;
+    color: #5c5750;
+    border: 1.5px solid #e0dbd4;
+  }
+  .q1-table td {
+    border: 1.5px solid #e0dbd4;
+    vertical-align: middle;
+  }
+  .q1-table td:first-child {
+    background: #faf8f5;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #5c5750;
+    padding: 12px 13px;
+    width: 36%;
+    line-height: 1.4;
+  }
+  .q1-table td:last-child input {
+    width: 100%;
+    border: none;
+    outline: none;
+    font-family: inherit;
+    font-size: 16px;
+    color: #2d2926;
+    background: transparent;
+    padding: 12px 13px;
+    min-height: 48px;
+    display: block;
+  }
+  .q1-table td:last-child input::placeholder { color: #c8c3bc; font-size: 14px; }
+
+  /* ── INPUT BLOCKS (tablet-friendly: label above, input below) ── */
+  .input-block {
+    margin-bottom: 16px;
+  }
+  .input-block-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #5c5750;
+    margin-bottom: 6px;
+    line-height: 1.5;
+  }
+  .input-block-hint {
+    font-size: 12.5px;
+    color: #a89f96;
+    margin-bottom: 6px;
+    font-style: italic;
+  }
+  .input-block input,
+  .input-block textarea {
+    width: 100%;
+    border: 1.5px solid #e0dbd4;
+    border-radius: 10px;
+    padding: 13px 15px;
+    font-family: inherit;
+    font-size: 16px;
+    color: #2d2926;
+    background: #fdfcfa;
+    outline: none;
+    transition: border-color 0.18s;
+    min-height: 52px;
+    resize: none;
+    line-height: 1.65;
+    -webkit-appearance: none;
+  }
+  .input-block input:focus,
+  .input-block textarea:focus { border-color: #d4a853; background: #fffcf3; }
+  .input-block input::placeholder,
+  .input-block textarea::placeholder { color: #c0bab3; font-size: 14px; }
+
+  /* ── SENTENCE TEMPLATE (tablet: partial sentence shown, blank below) ── */
+  .sentence-wrap {
+    background: #f5f2ee;
+    border-radius: 12px;
+    padding: 16px 16px 14px;
+    margin-bottom: 14px;
+  }
+  .sentence-fixed {
+    font-size: 15px;
+    color: #5c5750;
+    line-height: 1.8;
+    margin-bottom: 8px;
+  }
+  .sentence-fixed .blank-marker {
+    display: inline-block;
+    background: #e8e4df;
+    border-radius: 4px;
+    padding: 1px 8px;
+    font-size: 13px;
+    color: #a89f96;
+    font-style: italic;
+    vertical-align: middle;
+  }
+  .sentence-wrap input {
+    width: 100%;
+    border: none;
+    border-bottom: 2px solid #2d2926;
+    background: transparent;
+    outline: none;
+    font-family: inherit;
+    font-size: 16px;
+    color: #2d2926;
+    padding: 6px 2px;
+    min-height: 44px;
+  }
+  .sentence-wrap input::placeholder { color: #c0bab3; font-size: 14px; }
+
+  /* ── HIGHLIGHT BOX ── */
+  .highlight-box {
+    background: #fffbf0;
+    border: 2px solid #d4a853;
+    border-radius: 12px;
+    padding: 15px 16px;
+    margin-bottom: 16px;
+  }
+  .highlight-box .hl-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: #b8892a;
+    margin-bottom: 10px;
+    line-height: 1.5;
+  }
+  .highlight-box input,
+  .highlight-box textarea {
+    width: 100%;
+    border: none;
+    border-bottom: 1.5px solid #d4a853;
+    background: transparent;
+    outline: none;
+    font-family: inherit;
+    font-size: 16px;
+    color: #2d2926;
+    padding: 6px 2px;
+    min-height: 44px;
+    resize: none;
+    line-height: 1.7;
+  }
+
+  /* ── CHECK ITEMS ── */
+  .check-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .check-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    border: 2px solid #e8e4df;
+    cursor: pointer;
+    font-size: 15px;
+    color: #3d3a36;
+    line-height: 1.45;
+    min-height: 54px;
+    transition: all 0.15s;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .check-item.checked {
+    border-color: #d4a853;
+    background: #fffbf0;
+    font-weight: 700;
+    color: #2d2926;
+  }
+  .check-box {
+    width: 26px; height: 26px;
+    border: 2px solid #c8c3bc;
+    border-radius: 6px;
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    color: transparent;
+    transition: all 0.15s;
+  }
+  .check-item.checked .check-box {
+    border-color: #d4a853;
+    background: #d4a853;
+    color: #fff;
+  }
+  .check-item.dim { color: #a89f96; border-style: dashed; }
+  .check-item.dim.checked {
+    border-color: #a89f96; background: #f5f5f3; color: #5c5750;
+  }
+  .check-item.dim.checked .check-box {
+    border-color: #a89f96; background: #a89f96;
+  }
+
+  /* ── STEP BLOCKS ── */
+  .step-block {
+    border-left: 3px solid #e8e4df;
+    padding-left: 18px;
+    margin-bottom: 24px;
+  }
+  .step-block.gold { border-left-color: #d4a853; }
+  .step-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #a89f96;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+  .step-block.gold .step-label { color: #b8892a; }
+  .req-badge {
+    display: inline-block;
+    background: #e05a3a;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    border-radius: 4px;
+    padding: 2px 7px;
+    letter-spacing: 0.5px;
+    vertical-align: middle;
+  }
+  .opt-badge {
+    display: inline-block;
+    background: #e0dbd4;
+    color: #8a8178;
+    font-size: 10px;
+    font-weight: 700;
+    border-radius: 4px;
+    padding: 2px 7px;
+    letter-spacing: 0.5px;
+    vertical-align: middle;
+  }
+
+  .divider { height: 1px; background: #e8e4df; margin: 22px 0; }
+
+  .tip-box {
+    background: #f5f2ee;
+    border-radius: 10px;
+    padding: 12px 15px;
+    font-size: 13px;
+    color: #8a8178;
+    line-height: 1.6;
+    margin-top: 12px;
+  }
+
+  /* ── SAVE BUTTON ── */
+  .save-area {
+    text-align: center;
+    margin-top: 28px;
+    padding: 0 4px;
+  }
+  .btn-save {
+    width: 100%;
+    background: #2d2926;
+    color: #f0ede8;
+    border: none;
+    border-radius: 14px;
+    padding: 20px 24px;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 800;
+    cursor: pointer;
+    letter-spacing: 0.3px;
+    min-height: 64px;
+    transition: all 0.2s;
+    box-shadow: 0 4px 20px rgba(45,41,38,0.22);
+    -webkit-appearance: none;
+  }
+  .btn-save:active {
+    background: #1a1714;
+    transform: scale(0.98);
+  }
+  .save-note {
+    margin-top: 12px;
+    font-size: 13px;
+    color: #a89f96;
+    line-height: 1.6;
+  }
+  .submit-guide {
+    margin-top: 16px;
+    background: #fff;
+    border-radius: 14px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    box-shadow: 0 2px 12px rgba(45,41,38,0.08);
+    text-align: left;
+  }
+  .submit-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 15px;
+    color: #2d2926;
+    line-height: 1.5;
+  }
+  .submit-step.muted { color: #a89f96; }
+  .submit-num {
+    background: #2d2926;
+    color: #f0ede8;
+    font-size: 13px;
+    font-weight: 700;
+    border-radius: 50%;
+    width: 26px; height: 26px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .submit-step.muted .submit-num {
+    background: #e0dbd4;
+    color: #a89f96;
+  }
+  .submit-step strong { color: #b8892a; }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed;
+    bottom: 28px; left: 50%;
+    transform: translateX(-50%) translateY(16px);
+    background: #2d2926;
+    color: #f0ede8;
+    padding: 13px 24px;
+    border-radius: 30px;
+    font-size: 14px;
+    opacity: 0;
+    transition: all 0.28s;
+    z-index: 9999;
+    white-space: nowrap;
+    pointer-events: none;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @keyframes shake {
+    0%,100%{transform:translateX(0)}
+    20%{transform:translateX(-7px)}
+    40%{transform:translateX(7px)}
+    60%{transform:translateX(-4px)}
+    80%{transform:translateX(4px)}
+  }
+  .shake { animation: shake 0.4s ease; border-color: #e05a3a !important; }
+</style>
+</head>
+<body>
+<div class="page-wrap" id="capture-root">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-label">명덕여자중학교 · 진로와 직업 · 3학년</div>
+    <div class="header-title">나를 알아가는<br><em>자기분석 보고서</em></div>
+    <div class="info-row">
+      <div class="info-field">
+        <label>반</label>
+        <input type="text" id="info-class" placeholder="예) 2반" maxlength="5" inputmode="text">
+      </div>
+      <div class="info-field">
+        <label>번호</label>
+        <input type="number" id="info-num" placeholder="15" maxlength="3" inputmode="numeric">
+      </div>
+      <div class="info-field" style="flex:2;">
+        <label>이름</label>
+        <input type="text" id="info-name" placeholder="이름 입력" maxlength="10">
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ 질문 1 ══ -->
+  <div class="section">
+    <div class="q-header">
+      <div class="q-num">질문 1</div>
+      <div>
+        <div class="q-title">반복되는 나의 모습 찾기</div>
+        <div class="q-desc">각 검사 결과에서 나타난 나의 특성이나 키워드를 짧게 적어보세요.</div>
+      </div>
+    </div>
+
+    <table class="q1-table">
+      <thead>
+        <tr>
+          <th>검사 / 활동</th>
+          <th>나타난 특성 · 키워드</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>홀랜드 흥미 검사</td>
+          <td><input type="text" placeholder="예) 탐구형(I), 사회형(S)" inputmode="text"></td>
+        </tr>
+        <tr>
+          <td>다중지능 검사</td>
+          <td><input type="text" placeholder="예) 논리수학 지능 1위" inputmode="text"></td>
+        </tr>
+        <tr>
+          <td>강점 키워드 분석</td>
+          <td><input type="text" placeholder="예) 분석력, 꼼꼼함" inputmode="text"></td>
+        </tr>
+        <tr>
+          <td>교과계열 검사</td>
+          <td><input type="text" placeholder="예) 자연과학계열 추천" inputmode="text"></td>
+        </tr>
+        <tr>
+          <td>기타 검사</td>
+          <td><input type="text" placeholder="예) 가정시간 — 분석형" inputmode="text"></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="highlight-box">
+      <div class="hl-label">▶ 표에서 2번 이상 반복된 단어나 특성을 찾아 적어보세요</div>
+      <textarea id="q1-repeat" rows="2" placeholder="예) '탐구', '분석', '논리' 같은 단어가 여러 검사에서 공통으로 나옴"></textarea>
+    </div>
+
+    <div class="sentence-wrap">
+      <div class="sentence-fixed">
+        여러 검사 결과를 보면, 나는 공통적으로<br>
+        <span class="blank-marker">아래에 입력</span> 한/하는 사람인 것 같다.
+      </div>
+      <input type="text" id="q1-keyword" placeholder="반복된 특성을 여기에 적으세요" inputmode="text">
+    </div>
+  </div>
+
+  <!-- ══ 질문 2 ══ -->
+  <div class="section">
+    <div class="q-header">
+      <div class="q-num">질문 2</div>
+      <div>
+        <div class="q-title">예상과 달랐거나 이상하다고 느낀 결과</div>
+        <div class="q-desc">달랐던 부분이 더 중요한 정보일 수 있어요. 모든 결과가 맞아떨어지지 않아도 괜찮습니다.</div>
+      </div>
+    </div>
+
+    <div class="input-block">
+      <div class="input-block-label">나는 내가 <span style="color:#b8892a;">[ 어떨 것 ]</span> 이라고 생각했는데,</div>
+      <input type="text" id="q2-expected" placeholder="예) 예술 쪽에 더 잘 맞을 것" inputmode="text">
+    </div>
+
+    <div class="input-block">
+      <div class="input-block-label"><span style="color:#b8892a;">[ 어떤 검사 ]</span> 결과는 이렇게 나왔다.</div>
+      <input type="text" id="q2-actual" placeholder="예) 교과계열 검사에서 자연과학계열이 추천됨" inputmode="text">
+    </div>
+
+    <div class="input-block">
+      <div class="input-block-label">왜 그런 결과가 나왔을 것 같나요? 내 생각을 자유롭게 적어보세요.</div>
+      <textarea id="q2-reason" rows="3" placeholder="예) 수학은 좋아하지만 외우는 게 싫어서 그런 것 같다. 실제로 계산하고 분석하는 건 재미있는데…"></textarea>
+    </div>
+
+    <div class="tip-box">
+      💡 예상과 크게 다른 결과가 없었다면 → "대부분의 결과가 내 예상과 비슷했다"고 적어도 됩니다.
+    </div>
+  </div>
+
+  <!-- ══ 질문 3 ══ -->
+  <div class="section">
+    <div class="q-header">
+      <div class="q-num">질문 3</div>
+      <div>
+        <div class="q-title">결과들을 연결해서 나의 관심 분야 확인하기</div>
+        <div class="q-desc">아직 진로 방향이 정해지지 않아도 괜찮아요. 지금은 "나는 어떤 것에 끌리는가"를 확인하는 단계입니다.</div>
+      </div>
+    </div>
+
+    <!-- STEP 1 -->
+    <div class="step-block gold">
+      <div class="step-label">STEP 1 · 검사에서 공통으로 추천된 분야</div>
+      <div style="font-size:14px; color:#5c5750; margin-bottom:12px;">2개 이상의 검사에서 공통으로 나온 추천 계열이나 분야가 있나요?</div>
+      <div class="check-group">
+        <div class="check-item" id="step1-yes" onclick="toggleStep1(this,'yes')">
+          <div class="check-box">✓</div>
+          <span>있다 → 아래에 적어보세요</span>
+        </div>
+        <div class="check-item dim" id="step1-no" onclick="toggleStep1(this,'no')">
+          <div class="check-box">✓</div>
+          <span>잘 모르겠다 → STEP 2로 넘어가세요</span>
+        </div>
+      </div>
+      <div id="step1-input">
+        <div class="input-block">
+          <div class="input-block-label">공통으로 추천된 분야</div>
+          <input type="text" id="q3-common" placeholder="예) 자연과학, 공학 계열" inputmode="text">
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- STEP 2 -->
+    <div class="step-block gold">
+      <div class="step-label" id="step2-label">STEP 2 · 내가 시간 가는 줄 모르고 하는 것&nbsp;<span class="opt-badge">선택</span></div>
+      <div style="font-size:14px; color:#5c5750; margin-bottom:12px;">해당하는 것을 모두 골라보세요. (중복 선택 가능)</div>
+      <div class="check-group" id="step2-group">
+        <div class="check-item" onclick="toggleMulti(this)">
+          <div class="check-box">✓</div>
+          <span>무언가를 만들거나 표현하는 것<br><span style="font-size:13px;color:#a89f96;font-weight:400;">(그림, 글, 영상, 음악 등)</span></span>
+        </div>
+        <div class="check-item" onclick="toggleMulti(this)">
+          <div class="check-box">✓</div>
+          <span>사람을 돕거나 함께 활동하는 것</span>
+        </div>
+        <div class="check-item" onclick="toggleMulti(this)">
+          <div class="check-box">✓</div>
+          <span>분석하거나 탐구하고 실험하는 것</span>
+        </div>
+        <div class="check-item" onclick="toggleMulti(this)">
+          <div class="check-box">✓</div>
+          <span>계획하거나 정리하고 조직하는 것</span>
+        </div>
+        <div class="check-item dim" onclick="toggleMulti(this)">
+          <div class="check-box">✓</div>
+          <span>아직 잘 모르겠다</span>
+        </div>
+      </div>
+
+      <div class="input-block" style="margin-top:6px;">
+        <div class="input-block-label">검사 결과 중 "맞다!" 싶었던 것이 있나요?</div>
+        <div class="input-block-hint">예) 홀랜드 검사에서 탐구형(I)이 나왔는데, 이건 나랑 잘 맞는 것 같다.</div>
+        <textarea id="q3-match" rows="2" placeholder="검사명과 결과 내용을 함께 적어보세요"></textarea>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- STEP 3 -->
+    <div class="step-block gold">
+      <div class="step-label" id="step3-label">STEP 3 · 지금 나의 관심이 가장 가까운 분야&nbsp;<span class="opt-badge">선택</span></div>
+      <div style="font-size:14px; color:#5c5750; margin-bottom:12px;">STEP 1~2를 바탕으로 하나만 골라보세요. 확실하지 않아도 됩니다.</div>
+
+      <div class="input-block">
+        <div class="input-block-label">나의 관심 분야 (잠정)</div>
+        <input type="text" id="q3-field" placeholder="예) 자연과학, 예술, 사회복지, 공학 등" inputmode="text">
+      </div>
+
+      <div class="sentence-wrap">
+        <div class="sentence-fixed">이걸 고른 이유:<br><span class="blank-marker">아래에 입력</span> 때문에 이 분야가 지금 나에게 가장 가깝게 느껴진다.</div>
+        <input type="text" id="q3-reason" placeholder="한 문장으로 이유를 적어보세요" inputmode="text">
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- STEP 4 -->
+    <div class="step-block">
+      <div class="step-label">STEP 4 · (선택) 아직도 잘 모르겠다면</div>
+      <div style="font-size:14px; color:#5c5750; margin-bottom:12px;">모르는 이유를 아는 것도 자기 이해입니다. 솔직하게 적어보세요.</div>
+      <div class="sentence-wrap">
+        <div class="sentence-fixed">결과들을 봤는데도 잘 모르겠는 이유는<br><span class="blank-marker">아래에 입력</span> 때문이다.</div>
+        <input type="text" id="q3-dunno" placeholder="솔직한 이유를 적어보세요 (선택)" inputmode="text">
+      </div>
+    </div>
+
+  </div><!-- /section Q3 -->
+
+</div><!-- /capture-root -->
+
+<!-- SAVE BUTTON (outside capture) -->
+<div class="save-area">
+  <button class="btn-save" onclick="saveImage()">📥 결과 이미지 저장하기</button>
+  <div class="submit-guide">
+    <div class="submit-step">
+      <span class="submit-num">①</span>
+      <span>저장된 이미지를 갤러리 <strong>'진로' 앨범</strong>에 넣어두세요.</span>
+    </div>
+    <div class="submit-step">
+      <span class="submit-num">②</span>
+      <span>구글 클래스룸 과제에 이미지를 <strong>첨부하여 제출</strong>하세요.</span>
+    </div>
+    <div class="submit-step muted">
+      <span class="submit-num">③</span>
+      <span>다음 시간에 NotebookLM에 업로드할 예정입니다.</span>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  // Step1 exclusive toggle — 선택에 따라 STEP2/3 필수 표시 동적 변경
+  function toggleStep1(el, type) {
+    document.getElementById('step1-yes').classList.remove('checked');
+    document.getElementById('step1-no').classList.remove('checked');
+    el.classList.add('checked');
+
+    const hasField = (type === 'yes');
+    document.getElementById('step1-input').style.display = hasField ? 'block' : 'none';
+
+    // STEP2: '있다' → 선택, '모르겠다' → 필수
+    document.getElementById('step2-label').innerHTML = hasField
+      ? 'STEP 2 · 내가 시간 가는 줄 모르고 하는 것&nbsp;<span class="opt-badge">선택</span>'
+      : 'STEP 2 · 내가 시간 가는 줄 모르고 하는 것&nbsp;<span class="req-badge">필수</span>';
+
+    // STEP3: '있다' → 필수, '모르겠다' → 선택
+    document.getElementById('step3-label').innerHTML = hasField
+      ? 'STEP 3 · 지금 나의 관심이 가장 가까운 분야&nbsp;<span class="req-badge">필수</span>'
+      : 'STEP 3 · 지금 나의 관심이 가장 가까운 분야&nbsp;<span class="opt-badge">선택</span>';
+  }
+
+  // Multi-select toggle
+  function toggleMulti(el) {
+    el.classList.toggle('checked');
+  }
+
+  // Toast
+  function showToast(msg, duration) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), duration || 2800);
+  }
+
+  // Shake
+  function shakeField(el) {
+    el.classList.add('shake');
+    setTimeout(() => el.classList.remove('shake'), 500);
+    el.focus();
+  }
+
+  // Validate
+  function validate() {
+    // ── 기본 정보 ──
+    if (!document.getElementById('info-class').value.trim()) {
+      shakeField(document.getElementById('info-class'));
+      showToast('⚠️ 반을 입력해주세요');
+      return false;
+    }
+    if (!document.getElementById('info-name').value.trim()) {
+      shakeField(document.getElementById('info-name'));
+      showToast('⚠️ 이름을 입력해주세요');
+      return false;
+    }
+
+    // ── 질문 1 ──
+    const q1rows = document.querySelectorAll('.q1-table td:last-child input');
+    const q1filled = Array.from(q1rows).filter(i => i.value.trim() !== '').length;
+    if (q1filled < 3) {
+      shakeField(q1rows[0]);
+      showToast('⚠️ 질문 1 — 검사 결과를 3개 이상 입력해주세요');
+      return false;
+    }
+    if (!document.getElementById('q1-repeat').value.trim()) {
+      shakeField(document.getElementById('q1-repeat'));
+      showToast('⚠️ 질문 1 — 반복된 특성을 적어주세요');
+      return false;
+    }
+    if (!document.getElementById('q1-keyword').value.trim()) {
+      shakeField(document.getElementById('q1-keyword'));
+      showToast('⚠️ 질문 1 — 공통 특성 문장을 완성해주세요');
+      return false;
+    }
+
+    // ── 질문 2 ──
+    if (!document.getElementById('q2-expected').value.trim()) {
+      shakeField(document.getElementById('q2-expected'));
+      showToast('⚠️ 질문 2 — 예상했던 내용을 입력해주세요');
+      return false;
+    }
+    if (!document.getElementById('q2-actual').value.trim()) {
+      shakeField(document.getElementById('q2-actual'));
+      showToast('⚠️ 질문 2 — 실제 검사 결과를 입력해주세요');
+      return false;
+    }
+    if (!document.getElementById('q2-reason').value.trim()) {
+      shakeField(document.getElementById('q2-reason'));
+      showToast('⚠️ 질문 2 — 이유를 적어주세요');
+      return false;
+    }
+
+    // ── 질문 3 STEP 1: 항상 필수 ──
+    const step1yes = document.getElementById('step1-yes').classList.contains('checked');
+    const step1no  = document.getElementById('step1-no').classList.contains('checked');
+    if (!step1yes && !step1no) {
+      shakeField(document.getElementById('step1-yes'));
+      showToast('⚠️ 질문 3 STEP 1 — 항목을 선택해주세요');
+      return false;
+    }
+
+    if (step1yes) {
+      // '있다' 선택 → STEP1 분야 + STEP3 필수
+      if (!document.getElementById('q3-common').value.trim()) {
+        shakeField(document.getElementById('q3-common'));
+        showToast('⚠️ 질문 3 STEP 1 — 공통 추천 분야를 적어주세요');
+        return false;
+      }
+      if (!document.getElementById('q3-field').value.trim()) {
+        shakeField(document.getElementById('q3-field'));
+        showToast('⚠️ 질문 3 STEP 3 — 관심 분야를 입력해주세요');
+        return false;
+      }
+      if (!document.getElementById('q3-reason').value.trim()) {
+        shakeField(document.getElementById('q3-reason'));
+        showToast('⚠️ 질문 3 STEP 3 — 선택 이유를 적어주세요');
+        return false;
+      }
+    } else {
+      // '모르겠다' 선택 → STEP2 필수
+      if (!document.querySelector('#step2-group .check-item.checked')) {
+        shakeField(document.querySelector('#step2-group .check-item'));
+        showToast('⚠️ 질문 3 STEP 2 — 해당하는 항목을 선택해주세요');
+        return false;
+      }
+      if (!document.getElementById('q3-match').value.trim()) {
+        shakeField(document.getElementById('q3-match'));
+        showToast('⚠️ 질문 3 STEP 2 — 맞다 싶었던 검사 결과를 적어주세요');
+        return false;
+      }
+    }
+
+    return true;
+  }
+
+  // Save as high-res image
+  function saveImage() {
+    if (!validate()) return;
+
+    // Blur active input to capture its value
+    if (document.activeElement) document.activeElement.blur();
+
+    showToast('📸 이미지를 생성하는 중입니다...', 5000);
+
+    setTimeout(() => {
+      const root = document.getElementById('capture-root');
+      html2canvas(root, {
+        scale: 3,          // 3× resolution for NotebookLM OCR
+        useCORS: true,
+        backgroundColor: '#f0ede8',
+        scrollX: 0,
+        scrollY: 0,
+        windowWidth: root.scrollWidth,
+        windowHeight: root.scrollHeight,
+        logging: false
+      }).then(canvas => {
+        canvas.toBlob(blob => {
+          const name = document.getElementById('info-name').value.trim() || '학생';
+          const cls  = document.getElementById('info-class').value.trim() || '';
+          const filename = `자기분석보고서_${cls}${name}.png`;
+          const url = URL.createObjectURL(blob);
+
+          // Standard download (Android Chrome, PC)
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+
+          // iPad fallback: open preview in new tab with long-press instruction
+          setTimeout(() => {
+            try {
+              const w = window.open('', '_blank');
+              if (w) {
+                w.document.write(`
+                  <html><head><meta charset="UTF-8">
+                  <meta name="viewport" content="width=device-width,initial-scale=1">
+                  <style>
+                    body{margin:0;background:#f0ede8;font-family:'Apple SD Gothic Neo',sans-serif;}
+                    .guide{padding:16px 18px;font-size:14px;color:#5c5750;
+                      background:#fff;border-bottom:1px solid #e8e4df;line-height:1.7;}
+                    .guide strong{color:#2d2926;}
+                    img{width:100%;display:block;}
+                  </style></head><body>
+                  <div class="guide">
+                    <strong>아이패드 저장 방법:</strong><br>
+                    아래 이미지를 <strong>길게 누른 후</strong> "사진에 추가"를 선택하세요.<br>
+                    저장 후 갤러리에서 <strong>'진로' 앨범</strong>으로 이동한 뒤,<br>
+                    구글 클래스룸 과제에 <strong>이미지를 첨부하여 제출</strong>하세요.
+                  </div>
+                  <img src="${url}" alt="자기분석보고서">
+                  </body></html>`);
+              }
+            } catch(e) {}
+            showToast('✅ 저장 완료! 갤러리 앨범 저장 후 클래스룸에 제출하세요.');
+          }, 400);
+
+        }, 'image/png');
+      });
+    }, 150);
+  }
+</script>
+</body>
+</html>
